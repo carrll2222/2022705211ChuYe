@@ -1,0 +1,247 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* 基础容器 - 精确匹配iPhone 15尺寸 */
+.app {
+  width: 393px;
+  height: 852px;
+  background-color: #FFFFC6;
+  position: relative;
+  overflow: hidden;
+  margin: 0 auto; /* 居中显示，方便在大屏幕预览 */
+  box-shadow: 0 0 0 10px #000, 0 0 30px rgba(0,0,0,0.2); /* 模拟边框效果 */
+  border-radius: 40px; /* iPhone风格圆角 */
+}
+
+/* 在实际设备上全屏显示 */
+@media (max-width: 393px) {
+  .app {
+    width: 100vw;
+    height: 100vh;
+    box-shadow: none;
+    border-radius: 0;
+  }
+}
+
+.page-container {
+  width: 100%;
+  height: calc(100% - 70px); /* 为底部导航留出空间 */
+  padding: 24px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch; /* 平滑滚动 */
+}
+
+.page {
+  width: 100%;
+  height: 100%;
+}
+
+/* 首页样式 */
+.home-page .search-bar {
+  display: flex;
+  align-items: center;
+  background-color: #DCDCDC;
+  padding: 12px 16px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+}
+
+.home-page .search-bar input {
+  flex: 1;
+  border: none;
+  background-color: transparent;
+  outline: none;
+  font-size: 16px;
+}
+
+.home-page .search-bar .search-icon {
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.home-page .content-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.home-page .card {
+  background-color: #F6C262;
+  border-radius: 16px;
+  height: 140px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.home-page .play-card {
+  grid-column: 1 / 3;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.home-page .play-btn {
+  background-color: #E6E6FA;
+  border: none;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+}
+
+/* 列表页样式 */
+.list-page {
+  padding: 24px;
+}
+
+.list-page .list-title {
+  font-size: 28px;
+  margin-bottom: 28px;
+}
+
+.list-page .list-title span {
+  font-size: 42px;
+  font-weight: bold;
+}
+
+.list-page .list-columns {
+  display: flex;
+  gap: 16px;
+  height: calc(100% - 80px);
+}
+
+.list-page .list-column {
+  flex: 1;
+  background-color: #F6C262;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* 释放压力页样式 */
+.release-page {
+  position: relative;
+  padding: 24px;
+}
+
+.release-page .release-subtitle {
+  font-size: 22px;
+  color: #969386;
+  margin-bottom: 12px;
+}
+
+.release-page .release-title {
+  font-size: 40px;
+  font-weight: bold;
+  margin-bottom: 36px;
+}
+
+/* 泡泡游戏容器 - 确保在iPhone15内有合适大小 */
+.release-page .bubbles-container {
+  position: relative;
+  width: 100%;
+  height: calc(100% - 180px); /* 精确计算高度，避免溢出 */
+  background-color: rgba(255, 255, 255, 0.3);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.release-page .bubble {
+  position: absolute;
+  background: linear-gradient(to bottom, #FFD700, #F6C262);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* 分数显示样式 */
+.release-page .score-display {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.release-page .score-box {
+  background-color: rgba(255,255,255,0.8);
+  padding: 10px 20px;
+  border-radius: 12px;
+  display: inline-block;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.release-page .score-box p:first-child {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 4px;
+}
+
+.release-page .score-value {
+  font-size: 28px;
+  font-weight: bold;
+  color: #1E1010;
+}
+
+/* 游戏按钮样式 */
+.release-page .game-button {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  padding: 10px 20px;
+  border-radius: 20px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.release-page .start-btn {
+  background-color: #FFB217;
+  color: white;
+}
+
+.release-page .end-btn {
+  background-color: #ff6b6b;
+  color: white;
+}
+
+/* 底部导航样式 - 适配iPhone底部 */
+.bottom-nav {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background-color: #F6C262;
+  padding: 0 40px;
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+}
+
+.nav-btn {
+  background-color: #E6E6FA;
+  border: none;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+
+.nav-btn.active {
+  background-color: #FFB217;
+  color: white;
+  transform: translateY(-5px);
+  box-shadow: 0 5px 10px rgba(0,0,0,0.15);
+}
